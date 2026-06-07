@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces da Dona Maria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fa-solid fa-cake-candles"></i> Doces da Dona Maria</h1>
+            <nav>
+                <a href="index.html" class="active">Catálogo</a>
+                <a href="admin.html">Ateliê (Admin)</a>
+                <button id="theme-toggle" class="theme-toggle-btn" title="Modo Escuro"><i class="fa-solid fa-moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2>Artesanal, fresco e feito com muito amor.</h2>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-title">
+            <h2>Nosso Catálogo</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Pesquisar por nome ou ingrediente...">
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="Todos">Todos</button>
+            <button class="filter-btn" data-category="Bolos">Bolos</button>
+            <button class="filter-btn" data-category="Biscoitos">Biscoitos</button>
+            <button class="filter-btn" data-category="Brigadeiros">Brigadeiros</button>
+            <button class="filter-btn" data-category="Tortas">Tortas</button>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid">
+            </div>
+    </main>
+
+    <button id="cart-fab">
+        <i class="fa-solid fa-shopping-bag"></i>
+        <span id="cart-count">0</span>
+    </button>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Pedido</h2>
+                <span class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            <div class="cart-items-container" id="cart-items">
+                </div>
+            <div class="modal-footer">
+                <h3>Total: <span class="total-price">R$ <span id="cart-total">0,00</span></span></h3>
+                <button id="checkout-btn" class="btn-checkout"><i class="fa-brands fa-whatsapp"></i> Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/services/StorageService.js"></script>
+    <script src="js/models/SweetModel.js"></script>
+    <script src="js/services/SweetService.js"></script>
+    <script src="js/services/CartService.js"></script>
+    <script src="js/controllers/CatalogController.js"></script>
+    <script src="js/controllers/CartController.js"></script>
+    <script src="js/controllers/ThemeController.js"></script>
+</body>
+</html>
